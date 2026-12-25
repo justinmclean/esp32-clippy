@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 Clippy</title>
+<style>
+  :root { --bg: #111418; --panel: #1b2027; --edge: #4a5563; --text: #eef2f6; --dim: #9aa6b4; --accent: #e0b04a; --bubble: #fff6b0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 20px 14px 28px; }
+  h1 { font-size: 1.35rem; margin: 0 0 4px; }
+  p.lead { color: var(--dim); margin: 0 0 16px; }
+  a { color: var(--accent); }
+  #device { background: var(--panel); border-radius: 14px; padding: 10px; }
+  #status { color: var(--dim); font-size: 0.85rem; padding: 2px 4px 8px; min-height: 1.6em; }
+  #ask { display: flex; gap: 8px; }
+  #line { flex: 1; min-width: 0; background: #000; color: var(--text); border: 1px solid var(--edge); border-radius: 8px; padding: 10px 12px; font: inherit; }
+  button { background: #7a5a12; border: 1px solid var(--accent); border-radius: 8px; color: var(--text); font: inherit; font-weight: 600; padding: 10px 16px; cursor: pointer; }
+  button:disabled { background: #2a313b; border-color: var(--edge); color: var(--dim); cursor: default; }
+  #said { color: var(--dim); margin: 14px 4px 6px; min-height: 1.45em; }
+  #reply { position: relative; background: var(--bubble); color: #111; border-radius: 10px; padding: 12px 14px; min-height: 5.5em; font: 1.05rem/1.5 Tahoma, Verdana, sans-serif; white-space: pre-wrap; word-wrap: break-word; }
+  #reply:empty::before { content: "Pick a line, type one, or press Random."; color: #6b6440; }
+  #reply .cursor { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  #controls { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 10px; }
+  label { color: var(--dim); font-size: 0.9rem; }
+  #list { margin-top: 12px; max-height: 16em; overflow-y: auto; border-top: 1px solid var(--edge); }
+  #list button { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #2a313b; border-radius: 0; font-weight: 400; padding: 8px 6px; }
+  #list button:hover:not(:disabled) { background: #232a33; }
+  .note { color: var(--dim); font-size: 0.88rem; margin-top: 14px; }
+  #check { white-space: pre-wrap; font: 0.85rem ui-monospace, Menlo, monospace; color: var(--dim); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Clippy</h1>
+  <p class="lead">Tell Clippy what you're doing and it offers to help, badly. A model of 6.2 million parameters (2.5 million in its core) writes each reply. It is the same model file that runs on an ESP32-S3 microcontroller, with the same 4-bit arithmetic.</p>
+  <div id="device">
+    <div id="status">Loading the model…</div>
+    <form id="ask">
+      <input id="line" maxlength="80" placeholder="I'm baking a birthday cake." autocomplete="off" disabled>
+      <button id="go" disabled>Ask</button>
+    </form>
+    <div id="said"></div>
+    <div id="reply"></div>
+    <div id="controls">
+      <button id="random" type="button" disabled>Random</button>
+      <label><input id="slow" type="checkbox"> At the board's speed</label>
+    </div>
+    <div id="list"></div>
+  </div>
+  <p class="note">The model starts from a small English model trained on TinyStories, then learns Clippy from about 25,000 made-up exchanges. It picks each word from its 40 likeliest at temperature 0.4, with three small penalties the board also uses: against repeating itself, against offering to write a letter (unless you mention one), and against opening the same way twice in a row. Lines can be up to 80 characters, about as long as the ones it learnt from.</p>
+  <p class="note">An M5Stack CoreS3 reads a line in about a second and writes about 14 tokens a second. The page runs the board's arithmetic in JavaScript and gives the same replies as the board's C code for the same random numbers.</p>
+  <p class="note">The model is <a href="https://huggingface.co/jmclean/esp32-clippy">jmclean/esp32-clippy</a> and the code for the board is at <a href="https://github.com/justinmclean/esp32-clippy">justinmclean/esp32-clippy</a>. Add <code>?check</code> to the page's address to compare 40 replies with the C code's, token for token.</p>
+  <div id="check"></div>
+</main>
+<script src="clippy.js"></script>
+<script>
+"use strict";
+const params = new URLSearchParams(location.search);
+const MAX_CHARS = 80;
+// Measured on the board: 979 ms for a 17-token prompt, 13.8 tokens a second while writing.
+const BOARD_PROMPT_MS = 979 / 17, BOARD_TOKEN_MS = 1000 / 13.8;
+const $ = (id) => document.getElementById(id);
+let chat, busy = false;
+
+function newSeed() { return (crypto.getRandomValues(new Uint32Array(1))[0] >>> 0) || 1; }
+const pause = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
+const frame = () => new Promise((r) => requestAnimationFrame(r));
+
+function setBusy(b) {
+  busy = b;
+  for (const el of document.querySelectorAll("#device button, #line")) el.disabled = b;
+}
+
+// Curly quotes and dashes as the board shows them.
+const plain = (s) => s.replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-");
+
+async function ask(line) {
+  line = plain(line.trim()).slice(0, MAX_CHARS);
+  if (busy || !line) return;
+  setBusy(true);
+  $("said").textContent = line;
+  const reply = $("reply");
+  reply.textContent = "";
+  const cursor = document.createElement("span");
+  cursor.className = "cursor"; cursor.textContent = "▌";
+  const text = document.createTextNode("");
+  reply.append(text, cursor);
+  const slow = $("slow").checked, dec = new TextDecoder();
+  const nPrompt = chat.prompt(line).ids.length;
+  $("status").textContent = "Reading the line…";
+  if (slow) await pause(nPrompt * BOARD_PROMPT_MS);
+  await frame();
+  let steps = 0, t0 = performance.now(), tStart = t0;
+  try {
+    await chat.reply(line, Clippy.rng(newSeed()), async (tok) => {
+      if (steps === 0) { tStart = performance.now(); $("status").textContent = "Writing…"; }
+      text.data = plain(text.data + dec.decode(chat.bytes[tok], { stream: true }));
+      steps++;
+      if (slow) await pause(tStart + steps * BOARD_TOKEN_MS - performance.now());
+      else if (steps % 3 === 0) await frame();
+    });
+    text.data = plain(text.data + dec.decode()).trim();
+    const ms = (performance.now() - t0) / Math.max(1, nPrompt + steps);
+    $("status").textContent = slow
+      ? `${steps} tokens at the board's speed.`
+      : `${steps} tokens, ${ms.toFixed(1)} ms a token here (the board: about ${Math.round(BOARD_TOKEN_MS)} ms).`;
+  } catch (e) {
+    $("status").textContent = "Something went wrong: " + e.message;
+  }
+  cursor.remove();
+  setBusy(false);
+}
+
+// ?check: write the check replies and compare them, token for token, with the C code's.
+async function check() {
+  const rows = (await (await fetch("check.txt")).text()).trim().split("\n").map((l) => JSON.parse(l));
+  let same = 0;
+  const out = [];
+  for (const [seed, line, want] of rows) {
+    const got = await chat.reply(line, Clippy.rng(seed));
+    const ok = got.join(" ") === want.join(" ");
+    if (ok) same++;
+    out.push(`${seed} ${ok ? "same" : "DIFFERENT"}: ${line}`);
+  }
+  $("check").textContent = `${same} of ${rows.length} replies the same as the C code's\n` + out.join("\n");
+}
+
+// Hugging Face's download server sometimes answers 502 for a moment: try again a few times.
+async function get(url, what, read) {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(url);
+      if (r.ok) return await read(r);
+      if (i >= 3 || r.status < 500) throw new Error(`${what}: HTTP ${r.status}`);
+    } catch (e) {
+      if (i >= 3 || /HTTP 4/.test(e.message)) throw e;
+    }
+    $("status").textContent = "Loading the model… (trying again)";
+    await pause(1000 * (i + 1));
+  }
+}
+
+function unbase64(t) {
+  const s = atob(t.replace(/\s/g, "")), b = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+  return b.buffer;
+}
+
+// The model is kept here as base64 text (model.bin.b64), so the Space serves it itself.
+Promise.all([
+  get("model.bin.b64", "model", (r) => r.text()).then(unbase64),
+  get("tokenizer.json", "tokeniser", (r) => r.json()),
+  get("lines.json", "lines", (r) => r.json()),
+]).then(([buf, tok, lines]) => {
+  chat = Clippy.chat(Clippy.load(buf), tok);
+  const list = $("list");
+  for (const l of lines) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = l; b.onclick = () => ask(l);
+    list.append(b);
+  }
+  $("ask").onsubmit = (e) => { e.preventDefault(); ask($("line").value); };
+  $("random").onclick = () => ask(lines[Math.floor(Math.random() * lines.length)]);
+  $("status").textContent = `Ready: ${(buf.byteLength / 1e6).toFixed(1)} MB model loaded.`;
+  setBusy(false);
+  if (params.has("check")) check();
+}).catch((e) => { $("status").textContent = "Could not load the model: " + e.message; });
+</script>
+</body>
+</html>

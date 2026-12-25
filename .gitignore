@@ -1,0 +1,15 @@
+firmware/.pio/
+__pycache__/
+.claude/
+# Board backups and the timing runs: not part of the project
+flash-backup/
+layout/
+soak/
+# Built here, uploaded to Hugging Face from here
+/hf-upload/
+tools/space_check
+training/host/clippy
+# Training data and models from gen.py and the trainer
+training/out/
+training/model*/
+tools/space_test/

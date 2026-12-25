@@ -1,0 +1,252 @@
+I'm baking a birthday cake.
+My dog ate my homework.
+I'm learning to play the guitar.
+I need to fix the leaking tap.
+Help, I'm stuck in a traffic jam.
+I'm writing my wedding speech.
+Why is the printer jammed again?
+I'm going camping this weekend.
+I just quit my job.
+Can you help me with my taxes?
+I'm planting tomatoes.
+Is it Christmas yet?
+My code won't compile.
+The board is running out of memory.
+I'm trying to sleep.
+I'm making pancakes.
+What's the weather like?
+I'm writing a letter to my landlord.
+I've lost my keys again.
+I'm on a diet.
+My cat is ignoring me.
+I'm painting the fence.
+I'm late for a meeting.
+Can you go away please?
+I'm reading a good book.
+My phone battery is dead.
+I'm cleaning the kitchen.
+I'm learning to juggle.
+It's my first day at work.
+I'm bored.
+Do they sell gift bags here?
+Did I remember everyone?
+What font looks professional?
+I graduated last year.
+Patting her back for ages now.
+I'm going to try swaddling.
+Can somebody grab the tongs?
+Can you pass the onions?
+Why did you pop up again?
+I'm so tired.
+Need a game for ten kids.
+The clown cancelled on me.
+Ugh, I missed my turn.
+Let's play one more round.
+I need to stop eating out.
+Car rego is due next week.
+Is this a bug or a feature?
+Race condition, I bet.
+Searching for cat toys online.
+I can't find the cat anywhere.
+Where did I put the tissues?
+My ears feel blocked.
+Please close, I'm busy.
+Should I CC the mayor?
+Sincerely, or Best regards?
+I'm attaching my resume now.
+Five letters, ends in X.
+Six letters, 'opposite of up'.
+Please don't crash now.
+I'll just send what I have.
+I hate the sound of the drill.
+How long does a filling take?
+Is it bad to eat after eight?
+Should I skip breakfast?
+What's the best dog bed?
+My dog keeps stealing socks.
+Go away, Clippy.
+Save as eulogy final final.
+Nobody's touching my soup.
+Can someone pass the salt?
+How do I look confident?
+He asked me to go bowling.
+The wheel nuts won't budge.
+Is it safe to drive on a flat?
+Fine, I'll make a new account.
+Hmm, maybe it's my birthday.
+Ugh, the caterer cancelled.
+Can you check this for typos?
+The cash box is getting heavy.
+Is this vase worth anything?
+I won this goldfish at a fair.
+Can I teach a goldfish tricks?
+I just want one quiet evening.
+I hate group voice calls.
+Don't talk to me before noon.
+I can hear my own heartbeat.
+The heist is off.
+We need a getaway driver.
+Who designed this cruel thing?
+I hate the sky pieces.
+What's a good closing line?
+Why are you here again?
+I got the interview!
+Is it okay to bring notes?
+Checked every pocket, nothing.
+My key fell down a drain.
+Sorting the laundry now.
+Is it weird to grieve a sock?
+Just say it in the chat, Dave.
+Nobody read the pre-reading.
+Which side is HEAD again?
+I think I broke it worse.
+Can you mute the neighbours?
+I'm thinking about moving out.
+I need a plot twist.
+I'm printing the manuscript.
+I need a printer.
+Is there a template for this?
+I need examples of leadership.
+Is 'adequate' a compliment?
+Okay, three, two, one...
+How long should an episode be?
+The ice cream is melting.
+My phone is on five percent.
+Has anyone seen the toner?
+Kicked it. Didn't help.
+Who do I address this to?
+I'm printing it now.
+We saw a kangaroo by the road!
+Car sickness is kicking in.
+I keep getting distracted.
+Why won't you go away?
+Is lemon juice an acid?
+Done! Finally finished.
+Toilet paper, two packs.
+Do we need more toilet paper?
+Turning off the grid lines.
+How do I make the text bigger?
+Finally, it's working again!
+Gave up and opened a book.
+Should I just move house?
+It's not leaving.
+Typing in invoice numbers.
+Undo. Undo. Undo!
+He left the milk out again.
+Typing up the curfew rules.
+Move 'dentist' to Tuesday.
+Clean the garage.
+Fine, I'll walk.
+Mum's going to think I'm lost.
+Ok, next slide please.
+Can you all hear me okay?
+I just need to save my game.
+The graphics look blurry.
+Who even gives a toast first?
+The dress doesn't fit anymore.
+Can I save this as a PDF?
+What if nobody laughs?
+Why is the answer so long?
+I asked the AI to be brief.
+Is coffee good before an exam?
+I can't find my calculator.
+I'm worried they'll say no.
+Cutting this down to one page.
+The desk is finished!
+Should I glue this or not?
+Who even asked you to help?
+Why is this copying so slowly?
+It smells like it's burning.
+The icing keeps sliding off.
+I keep checking the clock.
+Nothing good on telly tonight.
+Just deleted all our photos.
+Muting his number now.
+Can we have a fire in summer?
+The zip on the tent is stuck.
+Are we there yet?
+We've landed early!
+No, Clippy, I don't need help.
+Rinsing out the recycling.
+Mashing the potatoes now.
+The gravy has lumps.
+Bye, untitled document 14.
+I'm deleting my old resume.
+Ugh, I owe money this year.
+Just let me focus, please.
+The washer won't start.
+Doing a load of baby clothes.
+Why won't this lever budge?
+Please stop popping up.
+Need to measure the spindle.
+Okay, water's off.
+Close the tips window please.
+Is it too late to plant peas?
+How do I do a burpee?
+I signed up for a yoga class.
+I'm so tired of homework.
+The dog ate my homework.
+My brain won't switch off.
+My eyes feel like sandpaper.
+Ugh, I failed my vocab quiz.
+My accent is terrible.
+Can I learn guitar in a week?
+I can't read sheet music.
+I stalled the car again.
+Hill starts are impossible.
+The grinder is too coarse.
+French press or drip today?
+First night in the new house.
+Measuring the new bedroom.
+Bees on the clover.
+Out of petrol again.
+Looking for a new couch.
+Track my parcel.
+Phone, wallet, keys.
+Do pyjamas count as outfits?
+The ladder wobbles a bit.
+Second coat going on now.
+How do I set a bill reminder?
+I hate paying bills.
+Do I need a plug adaptor?
+I hate jet lag.
+Why won't the lines line up?
+What's a metaphor?
+I keep checking the fridge.
+I'm staring at a blank page.
+Is this the express?
+The bus just drove past me.
+Just close, you stupid thing.
+Just tell me the command.
+I'm reading in a hammock.
+I'm reading a cookbook.
+I hate restarting.
+Did the reboot work?
+Can I retire at fifty-five?
+I've worked here thirty years.
+Do I really need to stretch?
+Rain is forecast for race day.
+Who keeps hitting snooze?
+My blanket has trapped me.
+Cropping a selfie.
+I can't think of a caption.
+I hate cold calling.
+What's a good startup budget?
+How do robots learn?
+Can I argue with a robot?
+Nice weather for ducks today.
+The frost killed my tomatoes.
+Who invented the time machine?
+Can you stop popping up?
+Read the release notes? Nah.
+Ugh, another update already?
+Shh, this is the best part.
+Don't tell me what happens.
+Rename the planet after me.
+The world will bow before me!
+Okay, nearly done.
+The margins look weird.
+I need to sound confident.
+What's a good subject line?
+Turning on dark mode.
+Just a quick hotfix.
