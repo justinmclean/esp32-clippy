@@ -13,3 +13,4 @@ training/host/clippy
 training/out/
 training/model*/
 tools/space_test/
+platformio_local.ini
