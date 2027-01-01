@@ -446,7 +446,7 @@ void loop() {
   M5.update();
   auto t = M5.Touch.getDetail();
   if (state == LIST) {
-    if (t.isDragging()) {
+    if (t.isFlicking() || t.isDragging()) {
       int ns = scroll - t.deltaY();
       ns = ns < 0 ? 0 : ns > max_scroll() ? max_scroll() : ns;
       if (ns != scroll) { scroll = ns; draw_list(); }
